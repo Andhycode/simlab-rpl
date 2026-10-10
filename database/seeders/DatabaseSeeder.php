@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
+use App\Models\Kategori;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -15,11 +15,21 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        Kategori::create([
+            'nama_kategori' => 'Komputer & Laptop',
+            'deskripsi' => 'Perangkat komputer dan laptop untuk praktik.',
+        ]);
+        Kategori::create([
+            'nama_kategori' => 'Perangkat Jaringan',
+            'deskripsi' => 'Perangkat infrastruktur jaringan lab.',
+        ]);
+        Kategori::create([
+            'nama_kategori' => 'Alat Perkabelan',
+            'deskripsi' => 'Peralatan untuk instalasi kabel jaringan.',
+        ]);
+        Kategori::create([
+            'nama_kategori' => 'Multimedia',
+            'deskripsi' => 'Perangkat proyeksi dan pendukung presentasi.',
         ]);
     }
 }
