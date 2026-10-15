@@ -10,7 +10,11 @@ class BarangController extends Controller
 {
     public function dashboard()
     {
-        return view('dashboard');
+        $totalAset = Barang::count();
+        $unitTersedia = Barang::where('status', 'Tersedia')->sum('stok');
+        $unitDipinjamMaintenance = Barang::whereIn('status', ['Dipinjam','Maintenance'])->sum('stok');
+
+        return view('dashboard', compact('totalAset','unitTersedia','unitDipinjamMaintenance'));
     }
     public function index()
     {
@@ -40,15 +44,29 @@ class BarangController extends Controller
 
         return redirect()->route('barang.create')->with('success', 'Barang berhasil ditambahkan');
     }
-    public function edit($id)
+    public function edit(Barang $barang)
     {
-        
-    }
-    public function update(Request $request, $id)
-    {
+        $kategoris = Kategori::all();
 
+        return view('barang.edit', compact('barang', 'kategoris'));
     }
-    public function destroy($id)
+    public function update(Request $request, Barang $barang)
+    {
+        $validated = $request->validate([
+            'kode_barang' => 'required|string|max:20|unique:barangs,kode_barang,' . $barang->id,
+            'nama_barang' => 'required|string|min:3|max:150',
+            'kategori_id' => 'required|exists:kategoris,id',
+            'stok' => 'required|integer|min:0',
+            'kondisi' => 'required|in:Baik,Rusak Ringan,Rusak Berat',
+            'status' => 'required|in:Tersedia,Dipinjam,Maintenance',
+            'spesifikasi' => 'nullable|string',
+        ]);
+
+        $barang->update($validated);
+
+        return redirect()->route('barang.index')->with('success', 'Barang berhasil diperbarui.');
+    }
+    public function destroy(Barang $barang)
     {
 
     }
