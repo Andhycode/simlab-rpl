@@ -10,7 +10,7 @@ class BarangController extends Controller
 {
     public function dashboard()
     {
-        $totalAset = Barang::count();
+        $totalAset = Barang::sum('stok');
         $unitTersedia = Barang::where('status', 'Tersedia')->sum('stok');
         $unitDipinjamMaintenance = Barang::whereIn('status', ['Dipinjam','Maintenance'])->sum('stok');
 
@@ -42,7 +42,7 @@ class BarangController extends Controller
 
         Barang::create($validated);
 
-        return redirect()->route('barang.create')->with('success', 'Barang berhasil ditambahkan');
+        return redirect()->route('barang.index')->with('success', 'Barang berhasil ditambahkan');
     }
     public function edit(Barang $barang)
     {
@@ -68,6 +68,8 @@ class BarangController extends Controller
     }
     public function destroy(Barang $barang)
     {
+        $barang->delete();
 
+        return redirect()->route('barang.index')->with('success', 'Barang berhasil dihapus.');
     }
 }
