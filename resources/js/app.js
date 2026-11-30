@@ -1,25 +1,7 @@
-setTimeout(() => {
-    const alert = document.getElementById("success-alert");
 
-    if (alert) {
-        alert.style.transition = "opacity 0.5s ease";
-        alert.style.opacity = "0";
 
-        setTimeout(() => alert.remove(), 500);
-    }
-}, 3000);
+import Alpine from 'alpinejs';
 
-document.addEventListener('DOMContentLoaded', () => {
-    document
-        .querySelectorAll('textarea[name="spesifikasi"]')
-        .forEach(textarea => {
-            const resizeTextarea = () => {
-                textarea.style.height = 'auto';
-                textarea.style.height = `${textarea.scrollHeight}px`;
-            };
+window.Alpine = Alpine;
 
-            resizeTextarea();
-
-            textarea.addEventListener('input', resizeTextarea);
-        });
-});
+Alpine.start();

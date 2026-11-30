@@ -45,7 +45,7 @@
           <tbody class="divide-y divide-gray-200">
             @forelse ($barangs as $barang)
               <tr>
-                <td class="px-4 py-3">{{ $barang->kode_barang }}</td>
+                <td class="px-4 py-3 w-35 font-mono">{{ $barang->kode_barang }}</td>
                 <td class="px-4 py-3 font-medium">{{ $barang->nama_barang }}</td>
                 <td class="px-4 py-3">{{ $barang->spesifikasi ?? '-'}}</td>
                 <td class="px-4 py-3">{{ $barang->kategori->nama_kategori }}</td>
