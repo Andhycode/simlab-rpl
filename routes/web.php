@@ -1,7 +1,8 @@
-
 <?php
 
 use App\Http\Controllers\BarangController;
+use App\Http\Controllers\KatalogController;
+use App\Http\Controllers\PeminjamanController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -19,7 +20,14 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::middleware('role:siswa')->group(function () {
-        // Route khusus siswa
+        Route::get('/katalog', [KatalogController::class, 'index'])
+            ->name('katalog.index');
+
+        Route::post('/peminjaman', [PeminjamanController::class, 'store'])
+            ->name('peminjaman.store');
+
+        Route::get('/riwayat-pinjam', [PeminjamanController::class, 'riwayat'])
+            ->name('riwayat-pinjam');
     });
 
     Route::get('/profile', [ProfileController::class, 'edit'])
@@ -32,4 +40,4 @@ Route::middleware('auth')->group(function () {
         ->name('profile.destroy');
 });
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';
