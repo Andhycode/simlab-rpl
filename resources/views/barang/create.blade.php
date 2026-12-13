@@ -16,7 +16,7 @@
     </div>
 
     <div class="bg-white rounded-lg shadow p-6">
-      <form action="{{ route('barang.store') }}" method="POST" class="space-y-5">
+      <form action="{{ route('barang.store') }}" method="POST" enctype="multipart/form-data" class="space-y-5">
         @csrf
 
         <div>
@@ -38,10 +38,20 @@
         </div>
 
         <div>
-          <label class="block font-medium text-gray-700 mb-1">spesifikasi</label>
+          <label class="block font-medium text-gray-700 mb-1">Spesifikasi</label>
           <textarea name="spesifikasi" rows="1"
             class="w-full resize-none overflow-hidden border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">{{ old('spesifikasi') }}</textarea>
           @error('spesifikasi')
+            <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+          @enderror
+        </div>
+
+        <div>
+          <label class="block font-medium text-gray-700 mb-1">Foto Barang</label>
+          <input type="file" name="foto" accept=".jpg,.jpeg,.png,.webp"
+            class="w-full border border-gray-300 rounded-lg px-3 py-2">
+          <p class="text-gray-500 text-sm mt-1">Format JPG, JPEG, PNG, atau WEBP. Maksimal 2 MB.</p>
+          @error('foto')
             <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
           @enderror
         </div>
@@ -52,8 +62,9 @@
             class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
             <option value="">-- Pilih Kategori --</option>
             @foreach ($kategoris as $kategori)
-              <option value="{{ $kategori->id }}" {{ old('kategori_id') == $kategori->id ? ' selected' : '' }}>
-                {{ $kategori->nama_kategori }}</option>
+              <option value="{{ $kategori->id }}" {{ old('kategori_id') == $kategori->id ? 'selected' : '' }}>
+                {{ $kategori->nama_kategori }}
+              </option>
             @endforeach
           </select>
           @error('kategori_id')
@@ -99,10 +110,13 @@
         </div>
 
         <div class="flex flex-col sm:flex-row gap-3 pt-2">
-          <button type="submit" class="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700">Simpan
-            Barang</button>
+          <button type="submit" class="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700">
+            Simpan Barang
+          </button>
           <a href="{{ route('barang.index') }}"
-            class="bg-gray-200 text-gray-700 px-5 py-2 rounded-lg text-center hover:bg-gray-300">Batal</a>
+            class="bg-gray-200 text-gray-700 px-5 py-2 rounded-lg text-center hover:bg-gray-300">
+            Batal
+          </a>
         </div>
       </form>
     </div>

@@ -16,9 +16,11 @@
     </div>
 
     <div class="bg-white rounded-lg shadow p-6">
-      <form action="{{ route('barang.update', $barang) }}" method="POST" class="space-y-5">
+      <form action="{{ route('barang.update', $barang) }}" method="POST" enctype="multipart/form-data"
+        class="space-y-5">
         @csrf
         @method('PUT')
+
         <div>
           <label class="block font-medium text-gray-700 mb-1">Kode Barang</label>
           <input type="text" name="kode_barang" value="{{ old('kode_barang', $barang->kode_barang) }}"
@@ -42,6 +44,27 @@
           <textarea name="spesifikasi" rows="1"
             class="w-full resize-none overflow-hidden border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">{{ old('spesifikasi', $barang->spesifikasi) }}</textarea>
           @error('spesifikasi')
+            <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+          @enderror
+        </div>
+
+        <div>
+          <label class="block font-medium text-gray-700 mb-1">Foto Barang</label>
+
+          @if ($barang->foto)
+            <div class="mb-3">
+              <img src="{{ asset('storage/' . $barang->foto) }}" alt="{{ $barang->nama_barang }}"
+                class="w-40 h-40 object-cover rounded-lg border border-gray-300">
+              <p class="text-gray-500 text-sm mt-1">Foto saat ini</p>
+            </div>
+          @endif
+
+          <input type="file" name="foto" accept=".jpg,.jpeg,.png,.webp"
+            class="w-full border border-gray-300 rounded-lg px-3 py-2">
+          <p class="text-gray-500 text-sm mt-1">
+            Pilih foto baru jika ingin mengganti foto. Format JPG, JPEG, PNG, atau WEBP. Maksimal 2 MB.
+          </p>
+          @error('foto')
             <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
           @enderror
         </div>
@@ -77,10 +100,12 @@
             class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
             <option value="">-- Pilih Kondisi --</option>
             <option value="Baik" {{ old('kondisi', $barang->kondisi) == 'Baik' ? 'selected' : '' }}>Baik</option>
-            <option value="Rusak Ringan" {{ old('kondisi', $barang->kondisi) == 'Rusak Ringan' ? 'selected' : '' }}>Rusak
-              Ringan</option>
-            <option value="Rusak Berat" {{ old('kondisi', $barang->kondisi) == 'Rusak Berat' ? 'selected' : '' }}>Rusak
-              Berat</option>
+            <option value="Rusak Ringan" {{ old('kondisi', $barang->kondisi) == 'Rusak Ringan' ? 'selected' : '' }}>
+              Rusak Ringan
+            </option>
+            <option value="Rusak Berat" {{ old('kondisi', $barang->kondisi) == 'Rusak Berat' ? 'selected' : '' }}>
+              Rusak Berat
+            </option>
           </select>
           @error('kondisi')
             <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
@@ -97,7 +122,8 @@
             <option value="Dipinjam" {{ old('status', $barang->status) == 'Dipinjam' ? 'selected' : '' }}>Dipinjam
             </option>
             <option value="Maintenance" {{ old('status', $barang->status) == 'Maintenance' ? 'selected' : '' }}>
-              Maintenance</option>
+              Maintenance
+            </option>
           </select>
           @error('status')
             <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
@@ -105,10 +131,13 @@
         </div>
 
         <div class="flex flex-col sm:flex-row gap-3 pt-2">
-          <button type="submit" class="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700">Update
-            Barang</button>
+          <button type="submit" class="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700">
+            Update Barang
+          </button>
           <a href="{{ route('barang.index') }}"
-            class="bg-gray-200 text-gray-700 px-5 py-2 rounded-lg text-center hover:bg-gray-300">Batal</a>
+            class="bg-gray-200 text-gray-700 px-5 py-2 rounded-lg text-center hover:bg-gray-300">
+            Batal
+          </a>
         </div>
       </form>
     </div>

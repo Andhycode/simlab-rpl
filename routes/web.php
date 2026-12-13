@@ -1,6 +1,7 @@
 
 <?php
 
+use App\Http\Controllers\BarangController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -14,7 +15,7 @@ Route::middleware('auth')->group(function () {
     })->name('dashboard');
 
     Route::middleware('role:laboran')->group(function () {
-        // Route khusus laboran
+        Route::resource('barang', BarangController::class);
     });
 
     Route::middleware('role:siswa')->group(function () {
