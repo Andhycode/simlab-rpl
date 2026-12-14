@@ -29,7 +29,7 @@ class KatalogController extends Controller
             $query->where('status', $request->status);
         }
 
-        $barangs = $query->latest()->paginate(10)->withQueryString();
+        $barangs = $query->latest()->paginate(9)->withQueryString();
         $kategoris = Kategori::orderBy('nama_kategori')->get();
 
         return view('katalog.index', compact('barangs', 'kategoris'));
