@@ -9,19 +9,6 @@ use Illuminate\Support\Facades\Storage;
 
 class BarangController extends Controller
 {
-    public function dashboard()
-    {
-        $totalAset = Barang::sum('stok');
-        $unitTersedia = Barang::where('status', 'Tersedia')->sum('stok');
-        $unitDipinjamMaintenance = Barang::whereIn('status', ['Dipinjam', 'Maintenance'])->sum('stok');
-
-        return view('dashboard', compact(
-            'totalAset',
-            'unitTersedia',
-            'unitDipinjamMaintenance'
-        ));
-    }
-
     public function index()
     {
         $barangs = Barang::with('kategori')->get();

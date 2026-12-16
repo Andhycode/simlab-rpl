@@ -25,8 +25,10 @@ class KatalogController extends Controller
             $query->where('kategori_id', $request->kategori);
         }
 
-        if ($request->filled('status')) {
-            $query->where('status', $request->status);
+        $status = $request->input('status', 'Tersedia');
+
+        if ($status && $status !== 'all') {
+            $query->where('status', $status);
         }
 
         $barangs = $query->latest()->paginate(9)->withQueryString();

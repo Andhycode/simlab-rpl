@@ -32,13 +32,16 @@ class RegisteredUserController extends Controller
     {
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
+            'nis_nip' => ['required', 'string', 'max:25', 'unique:'.User::class.',nis_nip'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
 
         $user = User::create([
             'name' => $request->name,
+            'nis_nip' => $request->nis_nip,
             'email' => $request->email,
+            'role' => 'siswa',
             'password' => Hash::make($request->password),
         ]);
 
